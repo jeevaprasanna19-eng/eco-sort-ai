@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECO SORT AI | Smart Waste Classification</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <span class="logo-icon">♻</span>
+            <span>ECO <b>SORT AI</b></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#classifier">Classify Waste</a>
+            <a href="#categories">Categories</a>
+        </div>
+
+        <a href="#classifier" class="nav-button">Get Started ↗</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    <span class="live-dot"></span>
+                    AI POWERED WASTE MANAGEMENT
+                </div>
+
+                <h1>
+                    Make Waste
+                    <span class="gradient-text">Worth More.</span>
+                    <br>
+                    Make Earth
+                    <span class="gradient-text">Greener.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Transform the way you manage waste with artificial
+                    intelligence. Upload an image and let ECO SORT AI
+                    identify the correct waste category in seconds.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#classifier" class="primary-button">
+                        Start Classifying <span>→</span>
+                    </a>
+
+                    <a href="#categories" class="secondary-button">
+                        Explore Categories
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>6</h3>
+                        <p>Waste Categories</p>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div>
+                        <h3>AI</h3>
+                        <p>Image Recognition</p>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div>
+                        <h3>♻</h3>
+                        <p>Eco Friendly</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+
+                <div class="planet-card">
+                    <div class="planet-icon">🌍</div>
+                    <div class="planet-caption">
+                        <span>OUR PLANET</span>
+                        <h3>One Earth.<br>One Responsibility.</h3>
+                    </div>
+                </div>
+
+                <div class="floating-card float-card-one">
+                    <span>♻️</span>
+                    <div>
+                        <b>Recycle Smart</b>
+                        <small>Think green</small>
+                    </div>
+                </div>
+
+                <div class="floating-card float-card-two">
+                    <span>🤖</span>
+                    <div>
+                        <b>AI Detection</b>
+                        <small>Smart recognition</small>
+                    </div>
+                </div>
+
+                <div class="floating-leaf leaf-one">🍃</div>
+                <div class="floating-leaf leaf-two">🌿</div>
+
+            </div>
+
+        </section>
+
+        <!-- Classifier Section -->
+        <section class="classifier-section" id="classifier">
+
+            <div class="section-heading">
+                <span class="section-tag">SMART CLASSIFICATION</span>
+                <h2>Let's Identify Your <span>Waste.</span></h2>
+                <p>Upload an image and discover its waste category using AI.</p>
+            </div>
+
+            <div class="classifier-card">
+
+                <div class="upload-area" id="dropArea">
+
+                    <input
+                        type="file"
+                        id="imageInput"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <div id="uploadContent">
+                        <div class="upload-icon">📸</div>
+
+                        <h3>Drop your waste image here</h3>
+
+                        <p>or click below to browse your device</p>
+
+                        <button
+                            type="button"
+                            class="browse-button"
+                            id="browseButton"
+                        >
+                            Choose Image
+                        </button>
+
+                        <small>Supported formats: JPG, PNG, WEBP</small>
+                    </div>
+
+                    <div id="previewContainer" class="preview-container hidden">
+                        <img id="preview" alt="Selected waste image">
+
+                        <button
+                            type="button"
+                            id="removeImage"
+                            class="remove-button"
+                        >
+                            ✕
+                        </button>
+
+                        <p id="fileName">Image selected</p>
+                    </div>
+
+                </div>
+
+                <button
+                    id="predictButton"
+                    type="button"
+                    class="classify-button"
+                    disabled
+                >
+                    <span id="buttonText">✨ Classify My Waste</span>
+                </button>
+
+                <p id="status" class="status-message">
+                    Upload an image to begin classification.
+                </p>
+
+                <!-- Prediction Result -->
+                <div id="result" class="result-card hidden">
+
+                    <div class="result-header">
+                        <span class="result-icon">✓</span>
+                        <div>
+                            <h3>Classification Complete!</h3>
+                            <p>AI prediction result</p>
+                        </div>
+                    </div>
+
+                    <div class="result-content">
+                        <div>
+                            <small>DETECTED CATEGORY</small>
+                            <h2 id="category">Paper</h2>
+                        </div>
+
+                        <div class="confidence-box">
+                            <small>CONFIDENCE</small>
+                            <h2 id="confidence">0%</h2>
+                        </div>
+                    </div>
+
+                    <div class="confidence-track">
+                        <div id="confidenceBar" class="confidence-fill"></div>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="classifyAgain"
+                        class="again-button"
+                    >
+                        ↻ Classify Another Image
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section" id="categories">
+
+            <div class="section-heading">
+                <span class="section-tag">KNOW YOUR WASTE</span>
+                <h2>Six Categories. <span>One Greener Future.</span></h2>
+                <p>Understand the different types of waste recognized by ECO SORT AI.</p>
+            </div>
+
+            <div class="category-grid">
+
+                <div class="category-card cardboard">
+                    <div class="category-emoji">📦</div>
+                    <h3>Cardboard</h3>
+                    <p>Boxes, packaging and corrugated cardboard.</p>
+                    <span>01</span>
+                </div>
+
+                <div class="category-card glass">
+                    <div class="category-emoji">🍾</div>
+                    <h3>Glass</h3>
+                    <p>Glass bottles, jars and containers.</p>
+                    <span>02</span>
+                </div>
+
+                <div class="category-card metal">
+                    <div class="category-emoji">🥫</div>
+                    <h3>Metal</h3>
+                    <p>Metal cans and recyclable metal objects.</p>
+                    <span>03</span>
+                </div>
+
+                <div class="category-card paper">
+                    <div class="category-emoji">📄</div>
+                    <h3>Paper</h3>
+                    <p>Newspapers, sheets and paper materials.</p>
+                    <span>04</span>
+                </div>
+
+                <div class="category-card plastic">
+                    <div class="category-emoji">🧴</div>
+                    <h3>Plastic</h3>
+                    <p>Plastic bottles and packaging materials.</p>
+                    <span>05</span>
+                </div>
+
+                <div class="category-card trash">
+                    <div class="category-emoji">🗑️</div>
+                    <h3>Trash</h3>
+                    <p>General waste that may not be recyclable.</p>
+                    <span>06</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <a href="#" class="logo">
+                <span class="logo-icon">♻</span>
+                ECO <b>SORT AI</b>
+            </a>
+
+            <p>Powered by AI. Inspired by a greener planet. 🌱</p>
+
+            <small>© 2026 ECO SORT AI. All rights reserved.</small>
+        </footer>
+
+    </main>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
